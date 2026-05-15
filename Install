@@ -42,6 +42,17 @@
   )
 )
 
+; Create a drawer icon for the installed directory in the parent drawer.
+; Only created if it does not already exist and MakeIcon is available.
+(if (not (exists (tackon #install-root "AmiTeletext.info") (noreq)))
+  (if (exists "SYS:Tools/MakeIcon" (noreq))
+    (run (cat "SYS:Tools/MakeIcon " #install-dest)
+      (prompt "Creating drawer icon for AmiTeletext...")
+      (help "Creates the Workbench drawer icon for the AmiTeletext directory.")
+    )
+  )
+)
+
 (complete 10)
 
 (copyfiles
@@ -66,10 +77,10 @@
 
 (complete 50)
 
-(if (not (exists "LOCALE:Catalogs/français" (noreq)))
+(if (not (exists "LOCALE:Catalogs/francais" (noreq)))
   (
-    (makedir "LOCALE:Catalogs/français"
-      (prompt "Creating LOCALE:Catalogs/français...")
+    (makedir "LOCALE:Catalogs/francais"
+      (prompt "Creating LOCALE:Catalogs/francais...")
       (help @makedir-help)
     )
   )
@@ -96,9 +107,10 @@
 (copyfiles
   (prompt "Installing French catalog...")
   (help @copyfiles-help)
-  (source "locale/build/français")
-  (dest "LOCALE:Catalogs/français")
+  (source "locale/build/francais")
+  (dest "LOCALE:Catalogs/francais")
   (choices "AmiTeletext.catalog")
+  (exclude ".vamos-stamp")
   (confirm "expert")
 )
 
@@ -108,6 +120,7 @@
   (source "locale/build/deutsch")
   (dest "LOCALE:Catalogs/deutsch")
   (choices "AmiTeletext.catalog")
+  (exclude ".vamos-stamp")
   (confirm "expert")
 )
 
@@ -117,6 +130,7 @@
   (source "locale/build/italiano")
   (dest "LOCALE:Catalogs/italiano")
   (choices "AmiTeletext.catalog")
+  (exclude ".vamos-stamp")
   (confirm "expert")
 )
 

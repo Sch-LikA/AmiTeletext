@@ -18,12 +18,12 @@ SRCS := \
 	src/gui.c
 
 CATALOGS := \
-	$(CATALOG_BUILD_DIR)/français/AmiTeletext.catalog \
+	$(CATALOG_BUILD_DIR)/francais/AmiTeletext.catalog \
 	$(CATALOG_BUILD_DIR)/deutsch/AmiTeletext.catalog \
 	$(CATALOG_BUILD_DIR)/italiano/AmiTeletext.catalog
 
 CATALOGS_VAMOS := \
-	$(CATALOG_BUILD_DIR)/français/.vamos-stamp \
+	$(CATALOG_BUILD_DIR)/francais/.vamos-stamp \
 	$(CATALOG_BUILD_DIR)/deutsch/.vamos-stamp \
 	$(CATALOG_BUILD_DIR)/italiano/.vamos-stamp
 
@@ -58,12 +58,12 @@ release-stage:
 $(WELCOME_FIXTURES): scripts/generate_welcome_pages.py
 	$(PYTHON) scripts/generate_welcome_pages.py --output-dir pages
 
-$(CATALOG_BUILD_DIR)/français/AmiTeletext.catalog: locale/AmiTeletext.cd locale/AmiTeletext_fr.ct
+$(CATALOG_BUILD_DIR)/francais/AmiTeletext.catalog: locale/AmiTeletext.cd locale/AmiTeletext_fr.ct
 	@if ! ([ -x "$(CATCOMP)" ] || command -v "$(CATCOMP)" >/dev/null 2>&1); then \
 		echo "CatComp not found. Set CATCOMP to a runnable native CatComp executable."; \
 		exit 1; \
 	fi
-	mkdir -p $(CATALOG_BUILD_DIR)/français
+	mkdir -p $(CATALOG_BUILD_DIR)/francais
 	$(CATCOMP) locale/AmiTeletext.cd locale/AmiTeletext_fr.ct CATALOG $@
 
 $(CATALOG_BUILD_DIR)/deutsch/AmiTeletext.catalog: locale/AmiTeletext.cd locale/AmiTeletext_de.ct
@@ -82,15 +82,15 @@ $(CATALOG_BUILD_DIR)/italiano/AmiTeletext.catalog: locale/AmiTeletext.cd locale/
 	mkdir -p $(CATALOG_BUILD_DIR)/italiano
 	$(CATCOMP) locale/AmiTeletext.cd locale/AmiTeletext_it.ct CATALOG $@
 
-$(CATALOG_BUILD_DIR)/français/.vamos-stamp: locale/AmiTeletext.cd locale/AmiTeletext_fr.ct
+$(CATALOG_BUILD_DIR)/francais/.vamos-stamp: locale/AmiTeletext.cd locale/AmiTeletext_fr.ct
 	@command -v "$(VAMOS)" >/dev/null 2>&1 || { echo "vamos not found. Set VAMOS to a runnable vamos executable."; exit 1; }
 	@test -f "$(CATCOMP_AMIGA)" || { echo "Amiga CatComp not found at $(CATCOMP_AMIGA). Set CATCOMP_AMIGA accordingly."; exit 1; }
-	mkdir -p $(CATALOG_BUILD_DIR)/français
+	mkdir -p $(CATALOG_BUILD_DIR)/francais
 	$(VAMOS) -V $(AMIGA_WORK_VOLUME):$(CURDIR) --cwd $(AMIGA_WORK_VOLUME): $(CATCOMP_AMIGA) \
 		$(AMIGA_WORK_VOLUME):locale/AmiTeletext.cd \
 		$(AMIGA_WORK_VOLUME):locale/AmiTeletext_fr.ct \
 		CATALOG \
-		$(AMIGA_WORK_VOLUME):$(CATALOG_BUILD_DIR)/français/AmiTeletext.catalog
+		$(AMIGA_WORK_VOLUME):$(CATALOG_BUILD_DIR)/francais/AmiTeletext.catalog
 	@touch $@
 
 $(CATALOG_BUILD_DIR)/deutsch/.vamos-stamp: locale/AmiTeletext.cd locale/AmiTeletext_de.ct

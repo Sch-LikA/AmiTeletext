@@ -174,7 +174,7 @@ require_file "$ROOT_DIR/pages/welcome_fr_100.json" "Run 'make welcome-pages' if 
 require_file "$ROOT_DIR/pages/welcome_de_100.json" "Run 'make welcome-pages' if the welcome fixtures are missing."
 require_file "$ROOT_DIR/pages/welcome_it_100.json" "Run 'make welcome-pages' if the welcome fixtures are missing."
 
-require_file "$ROOT_DIR/locale/build/français/AmiTeletext.catalog" "Run 'make catalogs' or 'make catalogs-vamos' before packaging."
+require_file "$ROOT_DIR/locale/build/francais/AmiTeletext.catalog" "Run 'make catalogs' or 'make catalogs-vamos' before packaging."
 require_file "$ROOT_DIR/locale/build/deutsch/AmiTeletext.catalog" "Run 'make catalogs' or 'make catalogs-vamos' before packaging."
 require_file "$ROOT_DIR/locale/build/italiano/AmiTeletext.catalog" "Run 'make catalogs' or 'make catalogs-vamos' before packaging."
 
@@ -202,10 +202,10 @@ fi
 
 copy_tree "$ROOT_DIR/pages" "$stage_root/pages"
 
-mkdir -p "$stage_root/locale/build/français"
+mkdir -p "$stage_root/locale/build/francais"
 mkdir -p "$stage_root/locale/build/deutsch"
 mkdir -p "$stage_root/locale/build/italiano"
-cp -a "$ROOT_DIR/locale/build/français/AmiTeletext.catalog" "$stage_root/locale/build/français/"
+cp -a "$ROOT_DIR/locale/build/francais/AmiTeletext.catalog" "$stage_root/locale/build/francais/"
 cp -a "$ROOT_DIR/locale/build/deutsch/AmiTeletext.catalog" "$stage_root/locale/build/deutsch/"
 cp -a "$ROOT_DIR/locale/build/italiano/AmiTeletext.catalog" "$stage_root/locale/build/italiano/"
 
