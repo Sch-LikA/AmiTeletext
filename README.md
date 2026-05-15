@@ -206,6 +206,7 @@ This script renders live EP1 data in a terminal using ANSI colors, with optional
 - `locale/`: catalog description and translation sources
 - `scripts/`: helper generators such as the welcome-page generator
 - `examples/`: standalone networking and HTTPS experiments
+- `icons/`: source artwork and import-sized assets for building the final `AmiTeletext.info` icon on AmigaOS
 - `API_DOCUMENTATION.md`: notes on the observed teletext API behavior
 - `README_AMIGA_APP.md`: compatibility note pointing to this README
 

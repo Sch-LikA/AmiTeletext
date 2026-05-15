@@ -19,6 +19,8 @@
 ;   Execute MakeIcons.sh
 ;
 ; Requires MakeIcon and AddToolTypes from SYS:Tools/ (AmigaOS 3.x default).
+; This script creates the generic fallback icon art. Import custom artwork only
+; after running it, otherwise rerunning this script may replace your custom art.
 ; After running, open the icon's Information window and verify Stack = 65536.
 
 ; 1. Create a bare project icon for the application binary.
