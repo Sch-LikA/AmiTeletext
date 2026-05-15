@@ -93,6 +93,7 @@ The repository includes a standard Commodore Installer script called `Install`.
 On an Amiga system with Installer available, start that script from Workbench
 using `Install.info` or by running `Installer Install` from the Shell to copy
 the program files, fixtures and locale catalogs to their expected destinations.
+See `INSTALLER.md` for a short Installer 43.3 usage reference and examples.
 
 Copy the following to your Amiga system or emulated Amiga environment:
 
