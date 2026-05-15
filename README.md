@@ -65,6 +65,12 @@ Optional but recommended:
 
 If `asl.library` is missing, the application still starts, but requester-based features are unavailable.
 
+Licensing note:
+
+- AmiTeletext itself is licensed under Apache-2.0.
+- AmigaOS libraries, AmiSSL, ClassAct, and other third-party runtime components remain separate dependencies under their own licenses.
+- This repository does not treat those external libraries as relicensed project code.
+
 ### Hardware Requirements
 
 Minimum practical target:
