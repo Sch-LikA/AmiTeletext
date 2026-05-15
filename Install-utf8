@@ -110,7 +110,6 @@
   (source "locale/build/francais")
   (dest "LOCALE:Catalogs/français")
   (choices "AmiTeletext.catalog")
-  (exclude ".vamos-stamp")
   (confirm "expert")
 )
 
@@ -120,7 +119,6 @@
   (source "locale/build/deutsch")
   (dest "LOCALE:Catalogs/deutsch")
   (choices "AmiTeletext.catalog")
-  (exclude ".vamos-stamp")
   (confirm "expert")
 )
 
@@ -130,7 +128,6 @@
   (source "locale/build/italiano")
   (dest "LOCALE:Catalogs/italiano")
   (choices "AmiTeletext.catalog")
-  (exclude ".vamos-stamp")
   (confirm "expert")
 )
 
