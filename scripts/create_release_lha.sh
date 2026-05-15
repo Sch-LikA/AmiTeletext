@@ -166,11 +166,7 @@ if [[ ! -f "$ROOT_DIR/Install" ]]; then
   note "Generating Install (ISO-8859-1) from Install-utf8..."
   iconv -c -f UTF-8 -t ISO8859-1 "$ROOT_DIR/Install-utf8" > "$ROOT_DIR/Install"
 fi
-require_file "$ROOT_DIR/README.md" "Repository documentation must be present in the release payload."
-require_file "$ROOT_DIR/INSTALLER.md" "Installer usage notes must be present in the release payload."
-require_file "$ROOT_DIR/README_AMIGA_APP.md" "Amiga app compatibility notes must be present in the release payload."
 require_file "$ROOT_DIR/LICENSE" "The release archive must contain the project license."
-require_file "$ROOT_DIR/MakeIcons.sh" "The Amiga-side icon helper is part of the release payload."
 require_file "$ROOT_DIR/channels_live.json" "The live channels fixture is required by the application."
 
 require_dir "$ROOT_DIR/pages" "Generate or restore the page fixtures before packaging."
@@ -192,11 +188,7 @@ note "Staging release tree in ${stage_root#$ROOT_DIR/}"
 cp -a "$ROOT_DIR/AmiTeletext" "$stage_root/"
 cp -a "$ROOT_DIR/AmiTeletext.info" "$stage_root/"
 cp -a "$ROOT_DIR/Install" "$stage_root/"
-cp -a "$ROOT_DIR/README.md" "$stage_root/"
-cp -a "$ROOT_DIR/INSTALLER.md" "$stage_root/"
-cp -a "$ROOT_DIR/README_AMIGA_APP.md" "$stage_root/"
 cp -a "$ROOT_DIR/LICENSE" "$stage_root/"
-cp -a "$ROOT_DIR/MakeIcons.sh" "$stage_root/"
 cp -a "$ROOT_DIR/channels_live.json" "$stage_root/"
 
 if [[ -f "$ROOT_DIR/Install.info" ]]; then
