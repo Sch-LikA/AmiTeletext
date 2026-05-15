@@ -174,6 +174,6 @@ The current AmiTeletext installer writes this default into the installed icon:
 
 The installer also copies these locale catalogs:
 
-- `LOCALE:Catalogs/francais/AmiTeletext.catalog`
+- `LOCALE:Catalogs/français/AmiTeletext.catalog`
 - `LOCALE:Catalogs/deutsch/AmiTeletext.catalog`
 - `LOCALE:Catalogs/italiano/AmiTeletext.catalog`

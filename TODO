@@ -30,6 +30,6 @@ AmiTeletext — TODO
   tool) that:
   * Copies AmiTeletext binary and AmiTeletext.info to the chosen destination
   * Copies channels_live.json and the pages/ fixture directory
-  * Installs locale catalogs to LOCALE:Catalogs/{francais,deutsch,italiano}/
+  * Installs locale catalogs to LOCALE:Catalogs/{français,deutsch,italiano}/
     AmiTeletext.catalog
   * Creates/updates the AmiTeletext.info icon with the expected STACK tooltype

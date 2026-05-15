@@ -18,7 +18,9 @@
 ;
 ;   Execute MakeIcons.sh
 ;
-; Requires MakeIcon and AddToolTypes from SYS:Tools/ (AmigaOS 3.x default).
+; Requires MakeIcon from SYS:Tools/ (AmigaOS 3.x default).
+; AddToolTypes (C:AddToolTypes) is used if present; otherwise tooltypes must be
+; set manually via Workbench → select icon → Icons → Information.
 ; This script creates the generic fallback icon art for both the application
 ; and the Installer project icon. Import custom artwork only after running it,
 ; otherwise rerunning this script may replace your custom art. After running,
@@ -32,7 +34,7 @@ IF NOT EXISTS AmiTeletext
 ENDIF
 IF EXISTS AmiTeletext.info
   ASK "AmiTeletext.info already exists. Delete and recreate it?"
-  IF WARN
+  IF NOT WARN
     ECHO "Keeping existing AmiTeletext.info."
     SKIP end_app_icon
   ENDIF
@@ -44,8 +46,13 @@ IF WARN
 ELSE
   ECHO "AmiTeletext.info created."
   ; STACK is stored as a tooltype in the icon so Workbench picks it up.
-  AddToolTypes >NIL: AmiTeletext STACK=65536
-  ECHO "Tooltype set: STACK=65536"
+  IF EXISTS C:AddToolTypes
+    AddToolTypes >NIL: AmiTeletext STACK=65536
+    ECHO "Tooltype set: STACK=65536"
+  ELSE
+    ECHO "NOTE: AddToolTypes not found. Set this tooltype manually via Workbench Information:"
+    ECHO "  STACK=65536"
+  ENDIF
 ENDIF
 LAB end_app_icon
 
@@ -56,7 +63,7 @@ IF NOT EXISTS Install
 ENDIF
 IF EXISTS Install.info
   ASK "Install.info already exists. Delete and recreate it?"
-  IF WARN
+  IF NOT WARN
     ECHO "Keeping existing Install.info."
     SKIP end_install_icon
   ENDIF
@@ -68,11 +75,19 @@ IF WARN
 ELSE
   ECHO "Install.info created."
   ; Installer requires APPNAME and the project icon to match the script name.
-  AddToolTypes >NIL: Install APPNAME=AmiTeletext
-  AddToolTypes >NIL: Install SCRIPT=Install
-  AddToolTypes >NIL: Install DEFUSER=NOVICE
-  AddToolTypes >NIL: Install MINUSER=NOVICE
-  ECHO "Tooltypes set on Install.info."
+  IF EXISTS C:AddToolTypes
+    AddToolTypes >NIL: Install APPNAME=AmiTeletext
+    AddToolTypes >NIL: Install SCRIPT=Install
+    AddToolTypes >NIL: Install DEFUSER=NOVICE
+    AddToolTypes >NIL: Install MINUSER=NOVICE
+    ECHO "Tooltypes set on Install.info."
+  ELSE
+    ECHO "NOTE: AddToolTypes not found. Set these tooltypes manually via Workbench Information:"
+    ECHO "  APPNAME=AmiTeletext"
+    ECHO "  SCRIPT=Install"
+    ECHO "  DEFUSER=NOVICE"
+    ECHO "  MINUSER=NOVICE"
+  ENDIF
 ENDIF
 LAB end_install_icon
 
