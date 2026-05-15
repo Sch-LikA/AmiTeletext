@@ -23,6 +23,25 @@
   "Welcome to the AmiTeletext installation utility.\n\nThis script installs the AmiTeletext program, page fixtures, localisation catalogs and updates the application icon tooltypes."
 )
 
+; --- Prerequisite checks ---
+
+; AmiSSL v4 or later is required for HTTPS connections.
+; It installs amisslmaster.library into LIBS:AmiSSL/.
+(if (not (exists "LIBS:AmiSSL/amisslmaster.library" (noreq)))
+  (abort
+    "AmiSSL is not installed on this system.\n\nAmiTeletext requires AmiSSL v4 or later for secure HTTPS connections.\n\nPlease install AmiSSL first, then run this installer again.\n\nAmiSSL is available at: https://github.com/jens-maus/amissl"
+  )
+)
+
+; A running TCP/IP stack providing bsdsocket.library is required.
+; Roadshow installs it to LIBS:; Miami and AmiTCP may differ.
+(if (not (exists "LIBS:bsdsocket.library" (noreq)))
+  (message
+    "Warning: bsdsocket.library was not found in LIBS:.\n\nAmiTeletext requires a running TCP/IP stack (Roadshow, Miami, AmiTCP, etc.) to connect to the internet.\n\nInstallation will continue. If your stack stores bsdsocket.library elsewhere this warning can be ignored, but the program will not work without network access."
+    (help "bsdsocket.library provides the BSD socket API used for all network connections.")
+  )
+)
+
 (message
   "AmiTeletext will be installed into a drawer of your choice.\n\nThe next screen will ask you where to install it.\nThe default location is SYS:Utilities."
   (help "Click Proceed to choose the installation destination.")
