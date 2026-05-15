@@ -23,6 +23,11 @@
   "Welcome to the AmiTeletext installation utility.\n\nThis script installs the AmiTeletext program, page fixtures, localisation catalogs and updates the application icon tooltypes."
 )
 
+(message
+  "AmiTeletext will be installed into a drawer of your choice.\n\nThe next screen will ask you where to install it.\nThe default location is SYS:Utilities."
+  (help "Click Proceed to choose the installation destination.")
+)
+
 (set #install-root
   (askdir
     (prompt "Choose where AmiTeletext should be installed. A drawer called AmiTeletext will be created automatically.")
