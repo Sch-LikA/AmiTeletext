@@ -38,7 +38,7 @@ IF EXISTS AmiTeletext.info
   ENDIF
   Delete >NIL: AmiTeletext.info
 ENDIF
-MakeIcon AmiTeletext TYPE=TOOL
+MakeIcon AmiTeletext
 IF WARN
   ECHO "WARNING: MakeIcon failed for AmiTeletext — create or import the icon manually."
 ELSE
@@ -62,7 +62,7 @@ IF EXISTS Install.info
   ENDIF
   Delete >NIL: Install.info
 ENDIF
-MakeIcon Install TYPE=PROJECT
+MakeIcon Install
 IF WARN
   ECHO "WARNING: MakeIcon failed for Install — create or import the icon manually."
 ELSE
