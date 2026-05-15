@@ -269,9 +269,12 @@ Useful targets:
 
 - `make`: build the main application with `m68k-amigaos-gcc`
 - `make clean`: remove the main executable and generated locale catalogs
-- `make welcome-pages`: regenerate `pages/welcome_*.json` from `scripts/generate_welcome_pages.py`
-- `make catalogs`: build locale catalogs using a native runnable `CatComp`
-- `make catalogs-vamos`: build locale catalogs by running the Amiga `CatComp` binary through `vamos`
+- `make welcome-pages`: regenerate the bundled welcome fixtures
+- `make catalogs` or `make catalogs-vamos`: build the locale catalogs used by the installer and release packaging
+- `make release-stage`: assemble a distribution tree under `tmp/release-stage/` without writing an archive
+- `make release-lha`: create an `.lha` release archive under `tmp/releases/` when a create-capable LHA tool is installed
+
+The release packaging script expects the binary, page fixtures, application icon and locale catalogs to already exist. It auto-detects a create-capable archiver, preferring `jlha` when available. On Ubuntu/Mint systems where `/usr/bin/lha` is the extract-only `lhasa` variant, installing `jlha-utils` is the simplest way to enable `make release-lha`.
 
 Common overrides:
 

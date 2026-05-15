@@ -41,12 +41,19 @@ $(TARGET): $(SRCS)
 clean:
 	rm -f $(TARGET)
 	rm -rf $(CATALOG_BUILD_DIR)
+	rm -rf tmp/release-stage tmp/releases
 
 catalogs: $(CATALOGS)
 
 catalogs-vamos: $(CATALOGS_VAMOS)
 
 welcome-pages: $(WELCOME_FIXTURES)
+
+release-lha:
+	./scripts/create_release_lha.sh
+
+release-stage:
+	./scripts/create_release_lha.sh --stage-only
 
 $(WELCOME_FIXTURES): scripts/generate_welcome_pages.py
 	$(PYTHON) scripts/generate_welcome_pages.py --output-dir pages
@@ -108,4 +115,4 @@ $(CATALOG_BUILD_DIR)/italiano/.vamos-stamp: locale/AmiTeletext.cd locale/AmiTele
 		$(AMIGA_WORK_VOLUME):$(CATALOG_BUILD_DIR)/italiano/AmiTeletext.catalog
 	@touch $@
 
-.PHONY: all clean catalogs catalogs-vamos welcome-pages
+.PHONY: all clean catalogs catalogs-vamos welcome-pages release-lha release-stage

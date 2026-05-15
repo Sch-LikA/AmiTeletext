@@ -4,6 +4,7 @@
 /AmiTeletext
 /debug.log
 /page100.bin
+/tmp/
 
 *.uaem
 *.o
