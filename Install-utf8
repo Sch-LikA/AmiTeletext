@@ -31,8 +31,8 @@
 )
 
 ; AmiSSL v4 or later is required for HTTPS connections.
-; It installs amisslmaster.library into LIBS:AmiSSL/.
-(if (not (exists "LIBS:AmiSSL/amisslmaster.library" (noreq)))
+; amisslmaster.library lives directly in LIBS: (not in the LIBS:AmiSSL/ subdir).
+(if (not (exists "LIBS:amisslmaster.library" (noreq)))
   (abort
     "AmiSSL is not installed on this system.\n\nAmiTeletext requires AmiSSL v4 or later for secure HTTPS connections.\n\nPlease install AmiSSL first, then run this installer again.\n\nAmiSSL is available at: https://github.com/jens-maus/amissl"
   )
