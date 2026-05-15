@@ -172,11 +172,6 @@
 (complete 100)
 
 (message
-  (cat
-    "Installation complete.\n\n"
-    "AmiTeletext was installed to:\n"
-    #install-dest
-    "\n\n"
-    "If you later replace the icon artwork, keep STACK=65536 on AmiTeletext.info."
-  )
+  "P100  AMITELETEXT  Amiga  15:00/00\n\n  Welcome to AmiTeletext!\n\n  Your Amiga now receives teletext.\n  Double-click AmiTeletext to tune in.\n\n  Subtitles: type a page number.\n  Red/Green/Yellow/Blue: quick nav.\n\n  >>> GOOD VIEWING <<<\n\n  AmiTeletext (c) 2026"
+  (help "Installation is complete. You can now launch AmiTeletext from Workbench.")
 )
