@@ -8,6 +8,7 @@
 
 *.uaem
 *.o
+*.vamos-stamp
 
 /examples/http
 /examples/https
