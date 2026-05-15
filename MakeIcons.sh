@@ -24,39 +24,42 @@
 ; otherwise rerunning this script may replace your custom art. After running,
 ; open the icons' Information windows and verify the expected settings.
 
-; 1. Create a bare project icon for the application binary.
-MakeIcon >NIL: AmiTeletext TYPE=TOOL
-
-IF NOT WARN
-  ECHO "AmiTeletext.info created."
+; 1. Create a bare tool icon for the application binary.
+IF NOT EXISTS AmiTeletext
+  ECHO "WARNING: AmiTeletext binary not found in the current directory."
+  ECHO "Copy the AmiTeletext binary here first, then re-run MakeIcons.sh"
 ELSE
-  ECHO "ERROR: MakeIcon failed. Is SYS:Tools/MakeIcon available?"
-  QUIT 10
+  MakeIcon AmiTeletext TYPE=TOOL
+  IF WARN
+    ECHO "WARNING: MakeIcon failed for AmiTeletext — create or import the icon manually."
+  ELSE
+    ECHO "AmiTeletext.info created."
+
+    ; 2. Set the stack size.
+    ;    STACK is stored as a tooltype in the icon so Workbench picks it up.
+    AddToolTypes >NIL: AmiTeletext STACK=65536
+    ECHO "Tooltype set: STACK=65536"
+  ENDIF
 ENDIF
-
-; 2. Set the stack size.
-;    STACK is stored as a tooltype in the icon so Workbench picks it up.
-AddToolTypes >NIL: AmiTeletext STACK=65536
-
-ECHO "Tooltype set: STACK=65536"
 
 ; 3. Create an Installer project icon for the Install script.
-MakeIcon >NIL: Install TYPE=PROJECT
-
-IF NOT WARN
-  ECHO "Install.info created."
+IF NOT EXISTS Install
+  ECHO "WARNING: Install script not found in the current directory — skipping Install.info creation."
 ELSE
-  ECHO "ERROR: MakeIcon failed while creating Install.info."
-  QUIT 10
+  MakeIcon Install TYPE=PROJECT
+  IF WARN
+    ECHO "WARNING: MakeIcon failed for Install — create or import the icon manually."
+  ELSE
+    ECHO "Install.info created."
+
+    ; Installer requires APPNAME and normally expects the project icon to match the
+    ; script name. SCRIPT=Install keeps that explicit for icon editors that expose it.
+    AddToolTypes >NIL: Install APPNAME=AmiTeletext
+    AddToolTypes >NIL: Install SCRIPT=Install
+    AddToolTypes >NIL: Install DEFUSER=NOVICE
+    AddToolTypes >NIL: Install MINUSER=NOVICE
+    ECHO "Tooltypes set on Install.info."
+  ENDIF
 ENDIF
 
-; Installer requires APPNAME and normally expects the project icon to match the
-; script name. SCRIPT=Install keeps that explicit for icon editors that expose it.
-AddToolTypes >NIL: Install APPNAME=AmiTeletext
-AddToolTypes >NIL: Install SCRIPT=Install
-AddToolTypes >NIL: Install DEFUSER=NOVICE
-AddToolTypes >NIL: Install MINUSER=NOVICE
-
-ECHO "Tooltypes set on Install.info: APPNAME=AmiTeletext SCRIPT=Install DEFUSER=NOVICE MINUSER=NOVICE"
-ECHO "Set the default tool of Install.info to Installer if your icon editor or MakeIcon setup does not do this automatically."
-ECHO "Done. You can now double-click AmiTeletext or the Install script from Workbench."
+ECHO "Done."
