@@ -28,38 +28,52 @@
 IF NOT EXISTS AmiTeletext
   ECHO "WARNING: AmiTeletext binary not found in the current directory."
   ECHO "Copy the AmiTeletext binary here first, then re-run MakeIcons.sh"
-ELSE
-  MakeIcon AmiTeletext TYPE=TOOL
-  IF WARN
-    ECHO "WARNING: MakeIcon failed for AmiTeletext — create or import the icon manually."
-  ELSE
-    ECHO "AmiTeletext.info created."
-
-    ; 2. Set the stack size.
-    ;    STACK is stored as a tooltype in the icon so Workbench picks it up.
-    AddToolTypes >NIL: AmiTeletext STACK=65536
-    ECHO "Tooltype set: STACK=65536"
-  ENDIF
+  SKIP end_app_icon
 ENDIF
+IF EXISTS AmiTeletext.info
+  ASK "AmiTeletext.info already exists. Delete and recreate it?"
+  IF WARN
+    ECHO "Keeping existing AmiTeletext.info."
+    SKIP end_app_icon
+  ENDIF
+  Delete >NIL: AmiTeletext.info
+ENDIF
+MakeIcon AmiTeletext TYPE=TOOL
+IF WARN
+  ECHO "WARNING: MakeIcon failed for AmiTeletext — create or import the icon manually."
+ELSE
+  ECHO "AmiTeletext.info created."
+  ; STACK is stored as a tooltype in the icon so Workbench picks it up.
+  AddToolTypes >NIL: AmiTeletext STACK=65536
+  ECHO "Tooltype set: STACK=65536"
+ENDIF
+LAB end_app_icon
 
-; 3. Create an Installer project icon for the Install script.
+; 2. Create an Installer project icon for the Install script.
 IF NOT EXISTS Install
   ECHO "WARNING: Install script not found in the current directory — skipping Install.info creation."
-ELSE
-  MakeIcon Install TYPE=PROJECT
-  IF WARN
-    ECHO "WARNING: MakeIcon failed for Install — create or import the icon manually."
-  ELSE
-    ECHO "Install.info created."
-
-    ; Installer requires APPNAME and normally expects the project icon to match the
-    ; script name. SCRIPT=Install keeps that explicit for icon editors that expose it.
-    AddToolTypes >NIL: Install APPNAME=AmiTeletext
-    AddToolTypes >NIL: Install SCRIPT=Install
-    AddToolTypes >NIL: Install DEFUSER=NOVICE
-    AddToolTypes >NIL: Install MINUSER=NOVICE
-    ECHO "Tooltypes set on Install.info."
-  ENDIF
+  SKIP end_install_icon
 ENDIF
+IF EXISTS Install.info
+  ASK "Install.info already exists. Delete and recreate it?"
+  IF WARN
+    ECHO "Keeping existing Install.info."
+    SKIP end_install_icon
+  ENDIF
+  Delete >NIL: Install.info
+ENDIF
+MakeIcon Install TYPE=PROJECT
+IF WARN
+  ECHO "WARNING: MakeIcon failed for Install — create or import the icon manually."
+ELSE
+  ECHO "Install.info created."
+  ; Installer requires APPNAME and the project icon to match the script name.
+  AddToolTypes >NIL: Install APPNAME=AmiTeletext
+  AddToolTypes >NIL: Install SCRIPT=Install
+  AddToolTypes >NIL: Install DEFUSER=NOVICE
+  AddToolTypes >NIL: Install MINUSER=NOVICE
+  ECHO "Tooltypes set on Install.info."
+ENDIF
+LAB end_install_icon
 
 ECHO "Done."
