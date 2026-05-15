@@ -1,0 +1,145 @@
+; Copyright 2026 Marcel Prisi
+;
+; Licensed under the Apache License, Version 2.0 (the "License");
+; you may not use this file except in compliance with the License.
+; You may obtain a copy of the License at
+;
+;     http://www.apache.org/licenses/LICENSE-2.0
+;
+; Unless required by applicable law or agreed to in writing, software
+; distributed under the License is distributed on an "AS IS" BASIS,
+; WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+; See the License for the specific language governing permissions and
+; limitations under the License.
+
+; AmiTeletext
+; $VER: Install AmiTeletext 1.0 (15.05.2026)
+
+(complete 0)
+(set @app-name "AmiTeletext")
+(set @default-dest "SYS:Utilities")
+
+(welcome
+  "Welcome to the AmiTeletext installation utility.\n\nThis script installs the AmiTeletext program, page fixtures, localisation catalogs and updates the application icon tooltypes."
+)
+
+(set #install-root
+  (askdir
+    (prompt "Choose where AmiTeletext should be installed. A drawer called AmiTeletext will be created automatically.")
+    (help @askdir-help)
+    (default @default-dest)
+  )
+)
+
+(set #install-dest (tackon #install-root "AmiTeletext"))
+
+(if (not (exists #install-dest (noreq)))
+  (
+    (makedir #install-dest
+      (prompt "Creating the AmiTeletext drawer...")
+      (help @makedir-help)
+    )
+  )
+)
+
+(complete 10)
+
+(copyfiles
+  (prompt "Copying program files...")
+  (help @copyfiles-help)
+  (source "")
+  (dest #install-dest)
+  (choices "AmiTeletext" "AmiTeletext.info" "channels_live.json")
+  (confirm "expert")
+)
+
+(complete 30)
+
+(copyfiles
+  (prompt "Copying page fixtures...")
+  (help @copyfiles-help)
+  (source "pages")
+  (dest (tackon #install-dest "pages"))
+  (all)
+  (confirm "expert")
+)
+
+(complete 50)
+
+(if (not (exists "LOCALE:Catalogs/francais" (noreq)))
+  (
+    (makedir "LOCALE:Catalogs/francais"
+      (prompt "Creating LOCALE:Catalogs/francais...")
+      (help @makedir-help)
+    )
+  )
+)
+
+(if (not (exists "LOCALE:Catalogs/deutsch" (noreq)))
+  (
+    (makedir "LOCALE:Catalogs/deutsch"
+      (prompt "Creating LOCALE:Catalogs/deutsch...")
+      (help @makedir-help)
+    )
+  )
+)
+
+(if (not (exists "LOCALE:Catalogs/italiano" (noreq)))
+  (
+    (makedir "LOCALE:Catalogs/italiano"
+      (prompt "Creating LOCALE:Catalogs/italiano...")
+      (help @makedir-help)
+    )
+  )
+)
+
+(copyfiles
+  (prompt "Installing French catalog...")
+  (help @copyfiles-help)
+  (source "locale/build/francais")
+  (dest "LOCALE:Catalogs/francais")
+  (choices "AmiTeletext.catalog")
+  (confirm "expert")
+)
+
+(copyfiles
+  (prompt "Installing German catalog...")
+  (help @copyfiles-help)
+  (source "locale/build/deutsch")
+  (dest "LOCALE:Catalogs/deutsch")
+  (choices "AmiTeletext.catalog")
+  (confirm "expert")
+)
+
+(copyfiles
+  (prompt "Installing Italian catalog...")
+  (help @copyfiles-help)
+  (source "locale/build/italiano")
+  (dest "LOCALE:Catalogs/italiano")
+  (choices "AmiTeletext.catalog")
+  (confirm "expert")
+)
+
+(complete 80)
+
+(tooltype
+  (prompt "Updating AmiTeletext icon tooltypes...")
+  (help "Sets the installed AmiTeletext icon stack size and default startup page tooltypes.")
+  (dest (tackon #install-dest "AmiTeletext"))
+  (setstack 65536)
+  (settooltype "CHANNEL" "rtsun")
+  (settooltype "PAGE" "100")
+)
+
+(complete 100)
+
+(message
+  (cat
+    "Installation complete.\n\n"
+    "AmiTeletext was installed to:\n"
+    #install-dest
+    "\n\n"
+    "If you later replace the icon artwork, keep these tooltypes on AmiTeletext.info:\n"
+    "STACK=65536\nCHANNEL=rtsun\nPAGE=100"
+  )
+)

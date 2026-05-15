@@ -15,19 +15,19 @@ Files:
 
 Why PNG and not `.info`?
 
-The actual Workbench icon lives in `AmiTeletext.info`, and a NewIcons-style icon also ends up embedded inside that `.info` file. This Linux workspace can prepare clean import sources, but the final Amiga `.info` should be assembled on AmigaOS with an icon editor or NewIcons-aware tool.
+The actual Workbench icons live in `AmiTeletext.info` and `Install.info`, and a NewIcons-style icon also ends up embedded inside those `.info` files. This Linux workspace can prepare clean import sources, but the final Amiga `.info` files should be assembled on AmigaOS with an icon editor or NewIcons-aware tool.
 
 AmigaOS 3.1 baseline note:
 
 - Do not assume a stock AmigaOS 3.1 system can read PNG files directly.
 - The PNG files in this directory are meant to be imported or converted by an icon editor or helper tool.
-- The final deliverable for the application icon is still `AmiTeletext.info`.
+- The final deliverables are still `AmiTeletext.info` for the application and `Install.info` for the Installer project icon.
 - The `.iff` files in this directory are standard ILBM images and are the most Amiga-friendly import sources produced in this repository.
 
 Recommended replacement workflow on AmigaOS:
 
 1. Keep a backup of the current `AmiTeletext.info`.
-2. If you need to recreate the icon file or reapply tooltypes, run `Execute MakeIcons.sh` first.
+2. If you need to recreate the icon files or reapply tooltypes, run `Execute MakeIcons.sh` first.
 3. Open `AmiTeletext.info` in your preferred icon editor.
 4. Prefer importing `AmiTeletext-icon-workbench-46-16color.iff` as the normal image.
 5. Prefer importing `AmiTeletext-icon-workbench-selected-46-16color.iff` as the selected image.
@@ -37,10 +37,11 @@ Recommended replacement workflow on AmigaOS:
    - `STACK=65536`
    - `CHANNEL=rtsun`
    - `PAGE=100`
+9. Verify that `Install.info` still contains `APPNAME=AmiTeletext` and `SCRIPT=Install`, and that its default tool is set to `Installer`.
 
 Important:
 
-- `MakeIcons.sh` creates a generic icon. Run it before importing the custom artwork, not after.
+- `MakeIcons.sh` creates generic `AmiTeletext.info` and `Install.info` icons. Run it before importing custom artwork, not after.
 - If your icon editor discards tooltypes, add them back manually or rerun the `AddToolTypes` lines from `MakeIcons.sh`.
 - For a NewIcons-style icon, use the same 46x46 ILBM or PNG artwork as the import source inside a NewIcons-aware icon editor and then save the resulting `.info`.
 - If your Amiga icon tool cannot import PNG directly, convert or redraw the artwork in a format that tool accepts and then save the finished `.info`.
