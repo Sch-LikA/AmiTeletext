@@ -23,7 +23,12 @@
   "Welcome to the AmiTeletext installation utility.\n\nThis script installs the AmiTeletext program, page fixtures, localisation catalogs and updates the application icon tooltypes."
 )
 
-; --- Prerequisite checks ---
+; --- Prerequisites ---
+
+(message
+  "Before installation, please make sure the following libraries are available:\n\n  * AmiSSL v4 or later\n    Required for secure HTTPS connections.\n    Get it from: https://github.com/jens-maus/amissl\n\n  * A TCP/IP stack (Roadshow, Miami, AmiTCP, etc.)\n    Required for all network access.\n\nThe installer will now check for these automatically."
+  (help "AmiTeletext uses AmiSSL for encrypted HTTPS and bsdsocket.library (provided by your TCP/IP stack) for network connections. Both must be installed and active before running AmiTeletext.")
+)
 
 ; AmiSSL v4 or later is required for HTTPS connections.
 ; It installs amisslmaster.library into LIBS:AmiSSL/.
