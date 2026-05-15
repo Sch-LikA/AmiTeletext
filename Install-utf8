@@ -77,10 +77,10 @@
 
 (complete 50)
 
-(if (not (exists "LOCALE:Catalogs/francais" (noreq)))
+(if (not (exists "LOCALE:Catalogs/français" (noreq)))
   (
-    (makedir "LOCALE:Catalogs/francais"
-      (prompt "Creating LOCALE:Catalogs/francais...")
+    (makedir "LOCALE:Catalogs/français"
+      (prompt "Creating LOCALE:Catalogs/français...")
       (help @makedir-help)
     )
   )
@@ -108,7 +108,7 @@
   (prompt "Installing French catalog...")
   (help @copyfiles-help)
   (source "locale/build/francais")
-  (dest "LOCALE:Catalogs/francais")
+  (dest "LOCALE:Catalogs/français")
   (choices "AmiTeletext.catalog")
   (exclude ".vamos-stamp")
   (confirm "expert")

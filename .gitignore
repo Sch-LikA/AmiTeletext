@@ -10,6 +10,9 @@
 *.o
 *.vamos-stamp
 
+# Generated from Install-utf8 via iconv; not stored in git
+/Install
+
 /examples/http
 /examples/https
 /examples/https_auto

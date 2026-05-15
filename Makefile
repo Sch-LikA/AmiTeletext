@@ -40,6 +40,7 @@ $(TARGET): $(SRCS)
 
 clean:
 	rm -f $(TARGET)
+	rm -f Install
 	rm -rf $(CATALOG_BUILD_DIR)
 	rm -rf tmp/release-stage tmp/releases
 
@@ -49,10 +50,15 @@ catalogs-vamos: $(CATALOGS_VAMOS)
 
 welcome-pages: $(WELCOME_FIXTURES)
 
-release-lha:
+install-iso: Install
+
+Install: Install-utf8
+	iconv -c -f UTF-8 -t ISO8859-1 $< > $@
+
+release-lha: Install
 	./scripts/create_release_lha.sh
 
-release-stage:
+release-stage: Install
 	./scripts/create_release_lha.sh --stage-only
 
 $(WELCOME_FIXTURES): scripts/generate_welcome_pages.py

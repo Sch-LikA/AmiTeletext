@@ -160,7 +160,12 @@ archive_path="$archive_root/$release_name.lha"
 
 require_file "$ROOT_DIR/AmiTeletext" "Build it first with 'make'."
 require_file "$ROOT_DIR/AmiTeletext.info" "Create or import the application icon before packaging."
-require_file "$ROOT_DIR/Install" "The Commodore Installer script is required in the release payload."
+require_file "$ROOT_DIR/Install-utf8" "Install-utf8 source is required."
+# Generate ISO-8859-1 Install from UTF-8 source if not already present
+if [[ ! -f "$ROOT_DIR/Install" ]]; then
+  note "Generating Install (ISO-8859-1) from Install-utf8..."
+  iconv -c -f UTF-8 -t ISO8859-1 "$ROOT_DIR/Install-utf8" > "$ROOT_DIR/Install"
+fi
 require_file "$ROOT_DIR/README.md" "Repository documentation must be present in the release payload."
 require_file "$ROOT_DIR/INSTALLER.md" "Installer usage notes must be present in the release payload."
 require_file "$ROOT_DIR/README_AMIGA_APP.md" "Amiga app compatibility notes must be present in the release payload."
