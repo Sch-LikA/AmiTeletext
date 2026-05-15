@@ -213,6 +213,7 @@ This script renders live EP1 data in a terminal using ANSI colors, with optional
 
 - the live `/channels` response currently returns mixed-case or uppercase channel names, while page requests should be built with lowercase channel identifiers
 - locale catalogs are not built by default during `make`
+- new project-owned source files should keep the same short Apache-2.0 header used in `src/`, `examples/`, and the helper scripts
 - the top-level `README.md` is intended as the GitHub-facing overview; deeper implementation notes remain in the other documentation files
 
 ## Build System
