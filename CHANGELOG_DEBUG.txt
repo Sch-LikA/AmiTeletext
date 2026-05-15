@@ -1,0 +1,58 @@
+=== DEBUG BUILD - April 28, 2026 ===
+
+OBJECTIVE: Add comprehensive debug output to trace startup and identify hang points
+
+CHANGES MADE:
+
+1. src/main.c
+   - Added debug output at startup (line 24)
+   - Added debug output after API context init (line 28)
+   - Added debug output for channel loading steps (lines 34, 40)
+   - Added debug output for page loading steps (lines 47, 52, 57, 63)
+   - Added debug output at GUI startup (line 66)
+   - Added debug output at GUI exit (line 69)
+   → Total: 10 debug checkpoints
+
+2. src/api.c
+   - api_load_channels() fully instrumented (lines 421-450)
+     * Before/after fixture reading
+     * Parse status
+     * Channel count
+   - api_load_page() fully instrumented (lines 463-504)
+     * Fixture paths being tried
+     * Read status
+     * Parse status
+   → Total: 15 debug checkpoints
+
+3. src/gui.c
+   - Library opening instrumented (lines 418-437)
+     * Shows which libraries are opened
+     * Shows library base addresses
+     * Detects library open failures
+   - Screen creation instrumented (lines 466-470)
+   - Font/palette/visual info instrumented (lines 475-484)
+   - Window creation instrumented (lines 568-576)
+   - GUI run loop instrumented (lines 631-654)
+   → Total: 16 debug checkpoints
+
+TOTAL DEBUG CHECKPOINTS: 41
+
+BINARY SIZE INCREASE:
+- Original: 28KB
+- Debug build: 31KB
+- Overhead: ~3KB (all printf statements and fflush calls)
+
+DEBUG STRATEGY:
+- Each major operation has "entering" and "result" debug lines
+- Library opens show the actual pointer values (helpful for detecting NULL returns)
+- All error conditions print error codes
+- Output is flushed immediately after each line (prevents buffering)
+
+HOW TO USE:
+On real Amiga:
+  AmiTeletext >ram:debug.log 2>&1
+
+On emulator:
+  AmiTeletext
+
+Check DEBUG_OUTPUT.md for interpretation guide.

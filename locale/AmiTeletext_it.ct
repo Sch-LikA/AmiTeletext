@@ -1,0 +1,153 @@
+## version $VER: AmiTeletext.catalog 1.0 (03.05.2026)
+## codeset 0
+## language italiano
+;
+MSG_APP_TITLE
+AmiTeletext
+;
+MSG_CHANNEL_TITLE
+Canale
+;
+MSG_RUBRIC_TITLE
+Rubrica
+;
+MSG_PREV
+Prec.
+;
+MSG_NEXT
+Succ.
+;
+MSG_STATUS_READY
+Pronto. Usa il menu File o Ctrl+O per caricare un file.
+;
+MSG_STATUS_NO_WINDOW_EXPORT
+Nessuna finestra da esportare.
+;
+MSG_STATUS_NO_MEMORY_ILBM
+Memoria insufficiente per esportare in ILBM.
+;
+MSG_STATUS_CANNOT_CREATE_ILBM
+Impossibile creare il file ILBM.
+;
+MSG_STATUS_EXPORTED_ILBM
+Pagina esportata come ILBM.
+;
+MSG_STATUS_CANNOT_CREATE_TEXT
+Impossibile creare il file di esportazione.
+;
+MSG_STATUS_EXPORTED_TEXT
+Pagina esportata come testo.
+;
+MSG_STATUS_ASL_UNAVAILABLE
+asl.library non disponibile.
+;
+MSG_EXPORT_TEXT_TITLE
+Esporta pagina come testo
+;
+MSG_EXPORT_ILBM_TITLE
+Esporta pagina come ILBM
+;
+MSG_STATUS_CANNOT_OPEN_FILE
+Impossibile aprire il file.
+;
+MSG_STATUS_FILE_EMPTY
+Il file e vuoto.
+;
+MSG_STATUS_LOADED_FILE
+Pagina caricata dal file.
+;
+MSG_STATUS_PARSE_FAILED
+Analisi del formato JSON della pagina non riuscita.
+;
+MSG_STATUS_UNKNOWN_RUBRIC
+?
+;
+MSG_STATUS_PAGE_SUMMARY
+%s | %s | P%03u \273 P%03u
+;
+MSG_STATUS_LOAD_ERROR
+Errore nel caricamento di P%03u (codice %d)
+;
+MSG_MENU_FILE
+File
+;
+MSG_MENU_OPEN
+Apri...
+;
+MSG_MENU_EXPORT_TEXT
+Esporta testo...
+;
+MSG_MENU_EXPORT_ILBM
+Esporta ILBM...
+;
+MSG_MENU_QUIT
+Esci
+;
+MSG_MENU_HELP
+Aiuto
+;
+MSG_MENU_ABOUT
+Informazioni...
+;
+MSG_ABOUT_TITLE
+Informazioni su AmiTeletext
+;
+MSG_ABOUT_TEXT
+AmiTeletext\nBrowser teletext per AmigaOS 3.x\n\nUsa AmiSSL per HTTPS e l'API pubblica\ndi teletext.ch (formato EP1).\n\nBuild: 2026
+;
+MSG_ABOUT_OK
+OK
+;
+MSG_STATUS_CTRL_O_DISABLED
+asl.library non disponibile; Ctrl+O disabilitato.
+;
+MSG_FALLBACK_CHANNEL_DISPLAY
+Benvenuto
+;
+MSG_FALLBACK_RUBRIC_NAME
+Pagina iniziale
+;
+MSG_EMERG_LINE_0
+BENVENUTO IN AMITELETEXT
+;
+MSG_EMERG_LINE_1
+
+;
+MSG_EMERG_LINE_2
+Nessun file di pagina iniziale trovato.
+;
+MSG_EMERG_LINE_3
+
+;
+MSG_EMERG_LINE_4
+Puoi comunque aprire file locali:
+;
+MSG_EMERG_LINE_5
+Premi Ctrl+O per caricare una pagina JSON EP1.
+;
+MSG_EMERG_LINE_6
+
+;
+MSG_EMERG_LINE_7
+File previsti in PROGDIR:\n  channels_live.json\n  welcome_100.json
+;
+MSG_MENU_BOOKMARKS
+Segnalibri
+;
+MSG_MENU_BM_ADD
+Aggiungi segnalibro
+;
+MSG_MENU_BM_CLEAR
+Cancella tutti i segnalibri
+;
+MSG_MENU_BM_SET_HOME
+Imposta come pagina iniziale
+;
+MSG_STATUS_BM_ADDED
+Segnalibro aggiunto.
+;
+MSG_STATUS_BM_FULL
+Lista segnalibri piena.
+;
+MSG_STATUS_HOME_SET
+Pagina iniziale salvata.

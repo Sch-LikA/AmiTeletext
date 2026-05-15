@@ -1,0 +1,153 @@
+## version $VER: AmiTeletext.catalog 1.0 (03.05.2026)
+## codeset 0
+## language deutsch
+;
+MSG_APP_TITLE
+AmiTeletext
+;
+MSG_CHANNEL_TITLE
+Sender
+;
+MSG_RUBRIC_TITLE
+Rubrik
+;
+MSG_PREV
+Zurueck
+;
+MSG_NEXT
+Weiter
+;
+MSG_STATUS_READY
+Bereit. Verwenden Sie das Datei-Menue oder Ctrl+O zum Laden einer Datei.
+;
+MSG_STATUS_NO_WINDOW_EXPORT
+Kein Fenster zum Exportieren vorhanden.
+;
+MSG_STATUS_NO_MEMORY_ILBM
+Nicht genug Speicher fuer den ILBM-Export.
+;
+MSG_STATUS_CANNOT_CREATE_ILBM
+ILBM-Datei konnte nicht erzeugt werden.
+;
+MSG_STATUS_EXPORTED_ILBM
+Seite als ILBM exportiert.
+;
+MSG_STATUS_CANNOT_CREATE_TEXT
+Exportdatei konnte nicht erzeugt werden.
+;
+MSG_STATUS_EXPORTED_TEXT
+Seite als Text exportiert.
+;
+MSG_STATUS_ASL_UNAVAILABLE
+asl.library ist nicht verfuegbar.
+;
+MSG_EXPORT_TEXT_TITLE
+Seite als Text exportieren
+;
+MSG_EXPORT_ILBM_TITLE
+Seite als ILBM exportieren
+;
+MSG_STATUS_CANNOT_OPEN_FILE
+Datei konnte nicht geoeffnet werden.
+;
+MSG_STATUS_FILE_EMPTY
+Datei ist leer.
+;
+MSG_STATUS_LOADED_FILE
+Seite aus Datei geladen.
+;
+MSG_STATUS_PARSE_FAILED
+Seiten-JSON konnte nicht ausgewertet werden.
+;
+MSG_STATUS_UNKNOWN_RUBRIC
+?
+;
+MSG_STATUS_PAGE_SUMMARY
+%s | %s | P%03u \273 P%03u
+;
+MSG_STATUS_LOAD_ERROR
+Fehler beim Laden von P%03u (Code %d)
+;
+MSG_MENU_FILE
+Datei
+;
+MSG_MENU_OPEN
+Oeffnen...
+;
+MSG_MENU_EXPORT_TEXT
+Text exportieren...
+;
+MSG_MENU_EXPORT_ILBM
+ILBM exportieren...
+;
+MSG_MENU_QUIT
+Beenden
+;
+MSG_MENU_HELP
+Hilfe
+;
+MSG_MENU_ABOUT
+Info...
+;
+MSG_ABOUT_TITLE
+Info zu AmiTeletext
+;
+MSG_ABOUT_TEXT
+AmiTeletext\nTeletext-Browser fuer AmigaOS 3.x\n\nVerwendet AmiSSL fuer HTTPS und die\noeffentliche teletext.ch-API (EP1-Format).\n\nBuild: 2026
+;
+MSG_ABOUT_OK
+OK
+;
+MSG_STATUS_CTRL_O_DISABLED
+asl.library ist nicht verfuegbar; Ctrl+O deaktiviert.
+;
+MSG_FALLBACK_CHANNEL_DISPLAY
+Willkommen
+;
+MSG_FALLBACK_RUBRIC_NAME
+Startseite
+;
+MSG_EMERG_LINE_0
+WILLKOMMEN BEI AMITELETEXT
+;
+MSG_EMERG_LINE_1
+
+;
+MSG_EMERG_LINE_2
+Keine Startseiten-Datei gefunden.
+;
+MSG_EMERG_LINE_3
+
+;
+MSG_EMERG_LINE_4
+Lokale Dateien koennen trotzdem geladen werden:
+;
+MSG_EMERG_LINE_5
+Druecken Sie Ctrl+O, um eine EP1-JSON-Seite zu laden.
+;
+MSG_EMERG_LINE_6
+
+;
+MSG_EMERG_LINE_7
+Erwartete Dateien in PROGDIR:\n  channels_live.json\n  welcome_100.json
+;
+MSG_MENU_BOOKMARKS
+Lesezeichen
+;
+MSG_MENU_BM_ADD
+Lesezeichen hinzufuegen
+;
+MSG_MENU_BM_CLEAR
+Alle Lesezeichen loeschen
+;
+MSG_MENU_BM_SET_HOME
+Als Startseite festlegen
+;
+MSG_STATUS_BM_ADDED
+Lesezeichen hinzugefuegt.
+;
+MSG_STATUS_BM_FULL
+Lesezeichen-Liste ist voll.
+;
+MSG_STATUS_HOME_SET
+Startseite gespeichert.

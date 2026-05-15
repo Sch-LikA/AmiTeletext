@@ -1,0 +1,92 @@
+VC ?= /opt/amiga/bin/vc
+VBCC_ROOT ?= /opt/amiga/vbcc
+VBCC_PROFILE ?= +aos68k
+TOOL_BIN ?= /opt/amiga/bin
+TARGET ?= AmiTeletext
+SRCS := \
+	src/main.c \
+	src/json.c \
+	src/api.c \
+	src/ep1.c \
+	src/gui.c
+OBJS := \
+	main_vbcc.o \
+	json_vbcc.o \
+	api_vbcc.o \
+	ep1_vbcc.o \
+	gui_vbcc.o
+
+# The installed vbcc driver currently reports "No config file!" in this
+# environment. This makefile is therefore split into:
+# - a preflight check that verifies vc is actually configured
+# - a build command that can be enabled once vc works on this machine
+#
+# Override these from the command line once vc is configured, for example:
+# make -f Makefile.vbcc \
+#   VC=/path/to/vc \
+#   VBCCFLAGS='-cpu=68020 -O=1023' \
+#   INCLUDES='-I/opt/amiga/vbcc/include/Include_H -I/opt/amiga/vbcc/include/SANA+RoadshowTCP-IP/netinclude -I/opt/amiga/vbcc/targets/m68k-amigaos/include' \
+#   LIBS='-lamiga'
+
+VBCCFLAGS ?= -cpu=68020
+INCLUDES ?= -I/opt/amiga/vbcc/include/Include_H -I/opt/amiga/vbcc/include/SANA+RoadshowTCP-IP/netinclude -I/opt/amiga/vbcc/targets/m68k-amigaos/include
+LIBS ?= -lamiga
+OUTPUT_FLAG ?= -o
+
+export VBCC := $(VBCC_ROOT)
+export PATH := $(TOOL_BIN):$(PATH)
+
+all: preflight link-preflight
+	$(VC) $(VBCC_PROFILE) $(VBCCFLAGS) $(INCLUDES) $(OUTPUT_FLAG) $(TARGET) $(SRCS) $(LIBS)
+
+objects: preflight $(OBJS)
+
+main_vbcc.o: src/main.c
+	$(VC) $(VBCC_PROFILE) $(VBCCFLAGS) $(INCLUDES) -c $< -o $@
+
+json_vbcc.o: src/json.c
+	$(VC) $(VBCC_PROFILE) $(VBCCFLAGS) $(INCLUDES) -c $< -o $@
+
+api_vbcc.o: src/api.c
+	$(VC) $(VBCC_PROFILE) $(VBCCFLAGS) $(INCLUDES) -c $< -o $@
+
+ep1_vbcc.o: src/ep1.c
+	$(VC) $(VBCC_PROFILE) $(VBCCFLAGS) $(INCLUDES) -c $< -o $@
+
+gui_vbcc.o: src/gui.c
+	$(VC) $(VBCC_PROFILE) $(VBCCFLAGS) $(INCLUDES) -c $< -o $@
+
+preflight:
+	@if [ ! -x "$(VC)" ]; then \
+		echo "vbcc driver not found at $(VC)"; \
+		exit 2; \
+	fi
+	@output=`$(VC) $(VBCC_PROFILE) 2>&1 || true`; \
+	if printf '%s\n' "$$output" | grep -q 'No config file!'; then \
+		echo 'vbcc preflight failed: vc is installed but not configured.'; \
+		echo 'The current /opt/amiga package does not include a usable vc.config setup.'; \
+		echo 'Provide a working vbcc config tree (VBCC_ROOT) before using this makefile for a full build.'; \
+		exit 2; \
+	fi; \
+	if printf '%s\n' "$$output" | grep -q 'not found'; then \
+		echo 'vbcc preflight failed: required vbcc tools are not on PATH.'; \
+		echo 'Set TOOL_BIN to the directory containing vc, vbccm68k, vasm and vlink.'; \
+		exit 2; \
+	fi; \
+	echo 'vbcc preflight passed.'
+
+link-preflight:
+	@if ! command -v vlink >/dev/null 2>&1; then \
+		echo 'vbcc link preflight failed: vlink is not available on PATH.'; \
+		echo 'Install vlink and ensure TOOL_BIN points to its directory for full vbcc linking.'; \
+		exit 2; \
+	fi
+
+test: objects
+	@echo 'vbcc compile test passed: all objects built successfully.'
+	@echo 'Run `make -f Makefile.vbcc` for full link once vlink is installed.'
+
+clean:
+	rm -f $(TARGET) $(OBJS)
+
+.PHONY: all preflight link-preflight objects test clean

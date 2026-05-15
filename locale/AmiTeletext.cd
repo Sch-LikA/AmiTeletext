@@ -1,0 +1,154 @@
+; $VER: AmiTeletext.cd 1.0 (03.05.2026)
+;
+; Install compiled catalogs as:
+;   LOCALE:catalogs/<language>/AmiTeletext.catalog
+;
+MSG_APP_TITLE (0//)
+AmiTeletext
+;
+MSG_CHANNEL_TITLE (//)
+Channel
+;
+MSG_RUBRIC_TITLE (//)
+Rubric
+;
+MSG_PREV (//)
+Prev
+;
+MSG_NEXT (//)
+Next
+;
+MSG_STATUS_READY (//)
+Ready. Use File menu or Ctrl+O to load a file.
+;
+MSG_STATUS_NO_WINDOW_EXPORT (//)
+No window to export.
+;
+MSG_STATUS_NO_MEMORY_ILBM (//)
+Not enough memory for ILBM export.
+;
+MSG_STATUS_CANNOT_CREATE_ILBM (//)
+Cannot create ILBM file.
+;
+MSG_STATUS_EXPORTED_ILBM (//)
+Page exported as ILBM.
+;
+MSG_STATUS_CANNOT_CREATE_TEXT (//)
+Cannot create export file.
+;
+MSG_STATUS_EXPORTED_TEXT (//)
+Page exported as text.
+;
+MSG_STATUS_ASL_UNAVAILABLE (//)
+asl.library not available.
+;
+MSG_EXPORT_TEXT_TITLE (//)
+Export Page as Text
+;
+MSG_EXPORT_ILBM_TITLE (//)
+Export Page as ILBM
+;
+MSG_STATUS_CANNOT_OPEN_FILE (//)
+Cannot open file.
+;
+MSG_STATUS_FILE_EMPTY (//)
+File is empty.
+;
+MSG_STATUS_LOADED_FILE (//)
+Page loaded from file.
+;
+MSG_STATUS_PARSE_FAILED (//)
+Failed to parse page JSON format.
+;
+MSG_STATUS_UNKNOWN_RUBRIC (//)
+?
+;
+MSG_STATUS_PAGE_SUMMARY (//)
+%s | %s | P%03u \273 P%03u
+;
+MSG_STATUS_LOAD_ERROR (//)
+Error loading P%03u (code %d)
+;
+MSG_MENU_FILE (//)
+File
+;
+MSG_MENU_OPEN (//)
+Open...
+;
+MSG_MENU_EXPORT_TEXT (//)
+Export Text...
+;
+MSG_MENU_EXPORT_ILBM (//)
+Export ILBM...
+;
+MSG_MENU_QUIT (//)
+Quit
+;
+MSG_MENU_HELP (//)
+Help
+;
+MSG_MENU_ABOUT (//)
+About...
+;
+MSG_ABOUT_TITLE (//)
+About AmiTeletext
+;
+MSG_ABOUT_TEXT (//)
+AmiTeletext\nTeletext browser for AmigaOS 3.x\n\nUses AmiSSL for HTTPS and the\nteletext.ch public API (EP1 format).\n\nBuild: 2026
+;
+MSG_ABOUT_OK (//)
+OK
+;
+MSG_STATUS_CTRL_O_DISABLED (//)
+asl.library not available; Ctrl+O disabled.
+;
+MSG_FALLBACK_CHANNEL_DISPLAY (//)
+Welcome
+;
+MSG_FALLBACK_RUBRIC_NAME (//)
+Start page
+;
+MSG_EMERG_LINE_0 (//)
+WELCOME TO AMITELETEXT
+;
+MSG_EMERG_LINE_1 (//)
+
+;
+MSG_EMERG_LINE_2 (//)
+No page fixture was found.
+;
+MSG_EMERG_LINE_3 (//)
+
+;
+MSG_EMERG_LINE_4 (//)
+You can still browse local files:
+;
+MSG_EMERG_LINE_5 (//)
+Press Ctrl+O to load an EP1 JSON page.
+;
+MSG_EMERG_LINE_6 (//)
+
+;
+MSG_EMERG_LINE_7 (//)
+Expected files are in PROGDIR:\n  channels_live.json\n  welcome_100.json
+;
+MSG_MENU_BOOKMARKS (//)
+Bookmarks
+;
+MSG_MENU_BM_ADD (//)
+Add Bookmark
+;
+MSG_MENU_BM_CLEAR (//)
+Clear All Bookmarks
+;
+MSG_MENU_BM_SET_HOME (//)
+Set as Home Page
+;
+MSG_STATUS_BM_ADDED (//)
+Bookmark added.
+;
+MSG_STATUS_BM_FULL (//)
+Bookmark list full.
+;
+MSG_STATUS_HOME_SET (//)
+Home page saved.
