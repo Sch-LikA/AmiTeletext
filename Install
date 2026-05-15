@@ -124,11 +124,9 @@
 
 (tooltype
   (prompt "Updating AmiTeletext icon tooltypes...")
-  (help "Sets the installed AmiTeletext icon stack size and default startup page tooltypes.")
+  (help "Sets the installed AmiTeletext icon stack size for reliable Workbench launches.")
   (dest (tackon #install-dest "AmiTeletext"))
   (setstack 65536)
-  (settooltype "CHANNEL" "rtsun")
-  (settooltype "PAGE" "100")
 )
 
 (complete 100)
@@ -139,7 +137,6 @@
     "AmiTeletext was installed to:\n"
     #install-dest
     "\n\n"
-    "If you later replace the icon artwork, keep these tooltypes on AmiTeletext.info:\n"
-    "STACK=65536\nCHANNEL=rtsun\nPAGE=100"
+    "If you later replace the icon artwork, keep STACK=65536 on AmiTeletext.info."
   )
 )

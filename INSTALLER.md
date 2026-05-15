@@ -127,13 +127,11 @@ Example:
   (prompt "Updating AmiTeletext icon tooltypes...")
   (dest (tackon #install-dest "AmiTeletext"))
   (setstack 65536)
-  (settooltype "CHANNEL" "rtsun")
-  (settooltype "PAGE" "100")
 )
 ```
 
 This is the preferred Installer-side way to set icon metadata such as stack
-size and tooltypes.
+size.
 
 ### `message`
 
@@ -170,11 +168,9 @@ For broad compatibility with Commodore Installer 43.3, keep scripts simple:
 
 ## AmiTeletext-Specific Defaults
 
-The current AmiTeletext installer writes these defaults into the installed icon:
+The current AmiTeletext installer writes this default into the installed icon:
 
 - `STACK=65536`
-- `CHANNEL=rtsun`
-- `PAGE=100`
 
 The installer also copies these locale catalogs:
 

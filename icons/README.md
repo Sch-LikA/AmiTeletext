@@ -33,10 +33,7 @@ Recommended replacement workflow on AmigaOS:
 5. Prefer importing `AmiTeletext-icon-workbench-selected-46-16color.iff` as the selected image.
 6. If your tool does not like those ILBM files, try the `*-16color.png` versions or the plain PNG files instead.
 7. Save the result back as `AmiTeletext.info`.
-8. Verify that the icon still contains these tooltypes:
-   - `STACK=65536`
-   - `CHANNEL=rtsun`
-   - `PAGE=100`
+8. Verify that the icon still contains `STACK=65536`.
 9. Verify that `Install.info` still contains `APPNAME=AmiTeletext` and `SCRIPT=Install`, and that its default tool is set to `Installer`.
 
 Important:

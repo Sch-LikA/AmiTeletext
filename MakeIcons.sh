@@ -34,13 +34,11 @@ ELSE
   QUIT 10
 ENDIF
 
-; 2. Set the stack size and default tooltypes.
+; 2. Set the stack size.
 ;    STACK is stored as a tooltype in the icon so Workbench picks it up.
 AddToolTypes >NIL: AmiTeletext STACK=65536
-AddToolTypes >NIL: AmiTeletext CHANNEL=rtsun
-AddToolTypes >NIL: AmiTeletext PAGE=100
 
-ECHO "Tooltypes set: STACK=65536 CHANNEL=rtsun PAGE=100"
+ECHO "Tooltype set: STACK=65536"
 
 ; 3. Create an Installer project icon for the Install script.
 MakeIcon >NIL: Install TYPE=PROJECT
